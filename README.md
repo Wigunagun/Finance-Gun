@@ -33,6 +33,23 @@ Aplikasi keuangan pribadi (PWA) untuk iPhone yang mengikuti Investment Policy St
 ## Cara update rutin
 Tab **Aset → Update nilai** → pilih platform → salin nilai dan untung/rugi dari aplikasi platformnya → Simpan. Ulangi untuk setiap platform. Setiap simpan langsung tercatat di Riwayat dan Snapshot.
 
+## Harga otomatis
+Apps Script mengambil harga dua kali sehari (06:00 setelah pasar AS tutup dan 16:30 setelah BEI tutup), juga setiap kali kamu menekan **Harga** di app.
+- Saham IDX, ETF/saham AS, kurs USD/IDR: GOOGLEFINANCE, dengan Yahoo Finance sebagai cadangan.
+- Kripto: Indodax.
+- Emas: harga spot (PAXG/IDR di Indodax) dikalibrasi ke harga buyback yang kamu isi.
+- Reksa dana, SBR, robo advisor, staking, dan kas tetap manual (RDPU bertambah lewat tombol **Setoran**).
+
+Nilai = jumlah unit × harga; untung/rugi = nilai − jumlah × harga rata-rata. Saat beli/jual, buka **Ubah jumlah** dan isi lot/unit serta rata-rata baru. Setiap perubahan jumlah tercatat di Riwayat, dan setiap update harga menambah/memperbarui baris hari itu di Snapshot.
+
+Simbol yang dipakai: `IDX:BBRI`, `NASDAQ:NVDA`, `NYSEARCA:VOO`, `INDODAX:btcidr`, `GOLD:IDRG`. Aset tanpa simbol dihitung manual.
+
+### Mengaktifkan (sekali saja)
+1. Ganti seluruh isi Code.gs dengan versi baru, lalu isi lagi token yang sama seperti sebelumnya.
+2. Kalau seedAwal sudah pernah dijalankan: jalankan **migrasiHarga**. Kalau belum: jalankan **seedAwal**.
+3. Jalankan **pasangJadwal** dan izinkan akses baru (layanan eksternal dan pemicu terjadwal).
+4. Deploy → Manage deployments → Edit → Version: New version → Deploy.
+
 ## Menyesuaikan dengan IPS versi baru
 Tab **Strategi → Atur** berisi batas pemicu (saham 65%, bank IDX 30%, pendapatan tetap 15%, emas 20%, kripto 5%, saham individu 6%/30%, pita USD+emas 50–65%, floor RDPU, lapisan likuid) dan nominal tiap fase setoran. Target alokasi diubah langsung di kartu Target alokasi.
 
